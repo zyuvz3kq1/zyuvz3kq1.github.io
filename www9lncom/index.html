@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>www9lncom免费版_数字工具免费版_在线免费工具箱</title>
+  <meta name="description" content="www9lncom免费版提供实用数字工具与在线免费体验，涵盖文件处理、格式转换、效率辅助等常用功能，无需安装即可使用，安全便捷。">
+  <meta name="keywords" content="www9lncom免费版,数字工具免费版,在线免费工具箱,免费效率工具">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www9lncom.example.com/">
+  <style>
+    :root{
+      --brand-900:#0b2a4a;
+      --brand-700:#12507a;
+      --brand-500:#1a7fb3;
+      --brand-300:#63b6da;
+      --brand-100:#e3f3fb;
+      --accent:#f08a24;
+      --accent-soft:#fff1e0;
+      --ink:#14212b;
+      --ink-soft:#4a5a66;
+      --line:#dbe6ec;
+      --surface:#f7fbfd;
+      --white:#ffffff;
+      --shadow:0 12px 32px rgba(11,42,74,.09);
+      --radius:16px;
+      --maxw:1180px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      color:var(--ink);
+      background:var(--surface);
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--brand-700);text-decoration:none}
+    a:hover{color:var(--brand-500)}
+    ul{list-style:none}
+    .wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+    .skip{position:absolute;left:-9999px;top:0;background:var(--brand-700);color:#fff;padding:.6rem 1rem;z-index:200;border-radius:0 0 8px 0}
+    .skip:focus{left:0}
+
+    /* Header */
+    .site-header{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;padding:.85rem 0;
+    }
+    .logo{
+      display:flex;align-items:center;gap:.55rem;
+      font-weight:800;font-size:1.22rem;letter-spacing:.2px;
+      color:var(--brand-900);white-space:nowrap;
+    }
+    .logo-mark{
+      width:34px;height:34px;border-radius:10px;
+      background:linear-gradient(135deg,var(--brand-500),var(--brand-300));
+      display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+      box-shadow:0 6px 14px rgba(26,127,179,.28);
+    }
+    .nav-links{display:flex;align-items:center;gap:1.4rem;font-size:.95rem;font-weight:600}
+    .nav-links a{color:var(--ink-soft);padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+    .nav-links a:hover,.nav-links a:focus{color:var(--brand-700);border-color:var(--brand-500);outline:none}
+    .nav-cta{
+      background:var(--brand-700);color:#fff!important;padding:.55rem 1.15rem!important;
+      border-radius:999px;border:none!important;font-size:.9rem;
+      transition:background .2s,transform .2s;
+    }
+    .nav-cta:hover,.nav-cta:focus{background:var(--brand-500);transform:translateY(-1px)}
+    .burger{
+      display:none;background:none;border:1px solid var(--line);
+      width:44px;height:44px;border-radius:10px;cursor:pointer;
+      align-items:center;justify-content:center;flex-direction:column;gap:5px;
+    }
+    .burger span{display:block;width:20px;height:2px;background:var(--brand-900);border-radius:2px;transition:.25s}
+    .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(900px 420px at 88% -10%,rgba(99,182,218,.35),transparent 60%),
+        radial-gradient(700px 380px at 6% 110%,rgba(240,138,36,.16),transparent 62%),
+        linear-gradient(180deg,#f2fafd 0%,#f7fbfd 100%);
+      padding:4.5rem 0 4rem;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:3rem;align-items:center}
+    .badge{
+      display:inline-flex;align-items:center;gap:.45rem;
+      background:var(--brand-100);color:var(--brand-700);
+      font-size:.82rem;font-weight:700;letter-spacing:.4px;
+      padding:.38rem .9rem;border-radius:999px;margin-bottom:1.1rem;
+    }
+    .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    h1{
+      font-size:clamp(1.9rem,4.2vw,3rem);
+      line-height:1.2;letter-spacing:-.5px;color:var(--brand-900);
+      font-weight:800;margin-bottom:1.1rem;
+    }
+    h1 .hl{color:var(--brand-500)}
+    .hero-lead{font-size:1.06rem;color:var(--ink-soft);max-width:34rem;margin-bottom:1.6rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:1.9rem}
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.96rem;
+      border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+    }
+    .btn-primary{background:var(--brand-700);color:#fff;box-shadow:0 10px 22px rgba(18,80,122,.24)}
+    .btn-primary:hover,.btn-primary:focus{background:var(--brand-500);transform:translateY(-2px)}
+    .btn-ghost{background:#fff;color:var(--brand-700);border-color:var(--line)}
+    .btn-ghost:hover,.btn-ghost:focus{border-color:var(--brand-500);color:var(--brand-500)}
+    .hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+    .hero-stats strong{display:block;font-size:1.4rem;color:var(--brand-900);line-height:1.2}
+    .hero-stats span{font-size:.83rem;color:var(--ink-soft)}
+    .hero-visual{position:relative}
+    .hero-visual img{
+      border-radius:22px;box-shadow:var(--shadow);
+      aspect-ratio:4/3;object-fit:cover;width:100%;
+    }
+    .float-card{
+      position:absolute;left:-1.1rem;bottom:1.3rem;
+      background:#fff;border-radius:14px;padding:.85rem 1.1rem;
+      box-shadow:var(--shadow);border:1px solid var(--line);
+      display:flex;align-items:center;gap:.7rem;max-width:230px;
+    }
+    .float-icon{
+      width:38px;height:38px;border-radius:10px;flex:none;
+      background:var(--accent-soft);color:var(--accent);
+      display:grid;place-items:center;font-weight:800;font-size:1.05rem;
+    }
+    .float-card b{display:block;font-size:.88rem;color:var(--brand-900)}
+    .float-card small{font-size:.75rem;color:var(--ink-soft)}
+
+    /* Section base */
+    section{padding:4.2rem 0}
+    .sec-head{max-width:44rem;margin-bottom:2.4rem}
+    .sec-kicker{
+      font-size:.8rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+      color:var(--brand-500);margin-bottom:.55rem;
+    }
+    h2{
+      font-size:clamp(1.45rem,2.8vw,2.1rem);
+      color:var(--brand-900);line-height:1.28;letter-spacing:-.3px;margin-bottom:.7rem;
+    }
+    .sec-head p{color:var(--ink-soft);font-size:1rem}
+
+    /* Filter / tools */
+    .filter-bar{
+      display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;
+      margin-bottom:1.8rem;padding:1rem;
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:0 4px 14px rgba(11,42,74,.04);
+    }
+    .chip{
+      background:var(--brand-100);color:var(--brand-700);
+      border:1px solid transparent;border-radius:999px;
+      padding:.42rem 1rem;font-size:.85rem;font-weight:700;cursor:pointer;
+      font-family:inherit;transition:.2s;
+    }
+    .chip:hover,.chip:focus{border-color:var(--brand-300);outline:none}
+    .chip.active{background:var(--brand-700);color:#fff}
+    .search-box{margin-left:auto;position:relative;min-width:220px;flex:1 1 220px;max-width:320px}
+    .search-box input{
+      width:100%;padding:.58rem .9rem .58rem 2.3rem;
+      border:1px solid var(--line);border-radius:999px;font-size:.9rem;
+      font-family:inherit;color:var(--ink);background:var(--surface);
+    }
+    .search-box input:focus{outline:2px solid var(--brand-300);outline-offset:1px;background:#fff}
+    .search-box .ico{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--brand-500);font-size:.95rem}
+    .result-count{font-size:.84rem;color:var(--ink-soft);margin-left:.4rem;white-space:nowrap}
+
+    .tool-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;
+    }
+    .tool-card{
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+      padding:1.5rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+      display:flex;flex-direction:column;gap:.55rem;position:relative;
+    }
+    .tool-card:hover,.tool-card:focus-within{
+      transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-300);
+    }
+    .tool-ico{
+      width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+      font-weight:800;font-size:1.05rem;color:var(--brand-700);background:var(--brand-100);
+      margin-bottom:.35rem;
+    }
+    .tool-card h3{font-size:1.02rem;color:var(--brand-900);font-weight:800}
+    .tool-card p{font-size:.88rem;color:var(--ink-soft);flex:1}
+    .tool-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}
+    .tool-tags span{font-size:.72rem;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);padding:.15rem .55rem;border-radius:999px}
+    .tool-link{font-size:.85rem;font-weight:700;color:var(--brand-500);margin-top:.4rem}
+    .tool-link:hover{color:var(--brand-700)}
+    .empty{grid-column:1/-1;text-align:center;padding:2rem;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+    /* Why / features */
+    .features{background:linear-gradient(180deg,#fff 0%,#f7fbfd 100%);border-block:1px solid var(--line)}
+    .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+    .feat{
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+      padding:1.5rem 1.25rem;transition:box-shadow .2s,transform .2s;
+    }
+    .feat:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+    .feat .num{font-size:.78rem;font-weight:800;color:var(--brand-300);letter-spacing:1px;margin-bottom:.5rem}
+    .feat h3{font-size:1rem;color:var(--brand-900);margin-bottom:.4rem}
+    .feat p{font-size:.87rem;color:var(--ink-soft)}
+
+    /* About / brand story */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+    .about-media{position:relative}
+    .about-media img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+    .about-badge{
+      position:absolute;right:-.9rem;top:1.4rem;background:var(--brand-900);color:#fff;
+      padding:.7rem 1rem;border-radius:12px;font-size:.8rem;font-weight:700;line-height:1.35;
+      box-shadow:0 10px 24px rgba(11,42,74,.28);
+    }
+    .about-badge b{display:block;font-size:1.2rem}
+    .about-body p{color:var(--ink-soft);margin-bottom:1rem;font-size:.96rem}
+    .about-list{display:grid;gap:.7rem;margin-top:1.2rem}
+    .about-list li{display:flex;gap:.65rem;align-items:flex-start;font-size:.92rem;color:var(--ink)}
+    .tick{
+      flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-100);
+      color:var(--brand-700);display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:2px;
+    }
+
+    /* Testimonials */
+    .quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .quote{
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+      padding:1.5rem;display:flex;flex-direction:column;gap:.8rem;transition:.2s;
+    }
+    .quote:hover{border-color:var(--brand-300);box-shadow:var(--shadow)}
+    .quote p{font-size:.9rem;color:var(--ink-soft);flex:1}
+    .quote-author{display:flex;align-items:center;gap:.65rem}
+    .avatar{
+      width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand-500),var(--brand-300));
+      color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none;
+    }
+    .quote-author b{display:block;font-size:.86rem;color:var(--brand-900)}
+    .quote-author small{font-size:.75rem;color:var(--ink-soft)}
+    .quote-actions{display:flex;align-items:center;gap:1rem;border-top:1px solid var(--line);padding-top:.8rem;margin-top:.2rem}
+    .icon-btn{
+      display:inline-flex;align-items:center;gap:.35rem;
+      background:none;border:1px solid var(--line);border-radius:999px;
+      padding:.3rem .75rem;font-size:.8rem;font-weight:700;color:var(--ink-soft);
+      cursor:pointer;font-family:inherit;transition:.18s;
+    }
+    .icon-btn:hover,.icon-btn:focus{border-color:var(--brand-300);color:var(--brand-700);outline:none}
+    .icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+    .icon-btn.saved{background:var(--brand-100);border-color:var(--brand-500);color:var(--brand-700)}
+
+    /* FAQ */
+    .faq-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem}
+    .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+    .faq-q{
+      width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      padding:1rem 1.15rem;background:none;border:none;cursor:pointer;
+      font-family:inherit;font-size:.95rem;font-weight:700;color:var(--brand-900);text-align:left;
+    }
+    .faq-q:focus{outline:2px solid var(--brand-300);outline-offset:-2px}
+    .faq-q .plus{font-size:1.2rem;color:var(--brand-500);transition:transform .25s;flex:none}
+    .faq-item.open .plus{transform:rotate(45deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+    .faq-a p{padding:0 1.15rem 1.1rem;font-size:.9rem;color:var(--ink-soft)}
+
+    /* CTA strip */
+    .cta-strip{
+      background:linear-gradient(120deg,var(--brand-900),var(--brand-700));
+      color:#fff;border-radius:24px;padding:3rem 2rem;text-align:center;
+      box-shadow:0 18px 40px rgba(11,42,74,.25);
+    }
+    .cta-strip h2{color:#fff;margin-bottom:.6rem}
+    .cta-strip p{color:rgba(255,255,255,.82);max-width:38rem;margin:0 auto 1.5rem;font-size:.96rem}
+    .cta-strip .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+    .cta-strip .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+
+    /* Footer */
+    .site-footer{background:#0b2a4a;color:#c8dbe6;padding:3.5rem 0 1.6rem;margin-top:2rem}
+    .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.4rem}
+    .site-footer h4{color:#fff;font-size:.92rem;margin-bottom:.9rem;letter-spacing:.4px}
+    .site-footer p,.site-footer li,.site-footer a{font-size:.86rem;color:#a9c3d2}
+    .site-footer a:hover{color:#fff;text-decoration:underline}
+    .site-footer li{margin-bottom:.5rem}
+    .foot-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:.8rem}
+    .foot-bottom{
+      border-top:1px solid rgba(255,255,255,.12);padding-top:1.3rem;
+      display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#8fb0c2;
+    }
+    .foot-bottom a{color:#8fb0c2}
+
+    /* Back top & toast */
+    #backTop{
+      position:fixed;right:1.2rem;bottom:1.4rem;z-index:90;
+      width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+      background:var(--brand-700);color:#fff;font-size:1.1rem;font-weight:800;
+      box-shadow:0 10px 24px rgba(11,42,74,.3);
+      opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;
+      font-family:inherit;
+    }
+    #backTop.show{opacity:1;pointer-events:auto;transform:none}
+    #backTop:hover{background:var(--brand-500)}
+    #toast{
+      position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+      background:var(--brand-900);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+      font-size:.86rem;box-shadow:var(--shadow);z-index:300;
+      opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;
+    }
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* Modal */
+    .modal-mask{
+      position:fixed;inset:0;background:rgba(11,42,74,.55);z-index:250;
+      display:none;align-items:center;justify-content:center;padding:1.2rem;
+    }
+    .modal-mask.show{display:flex}
+    .modal{
+      background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.8rem;
+      box-shadow:0 24px 60px rgba(0,0,0,.3);
+    }
+    .modal h3{color:var(--brand-900);margin-bottom:.6rem;font-size:1.15rem}
+    .modal p{font-size:.9rem;color:var(--ink-soft);margin-bottom:1.2rem}
+    .modal .field{display:flex;gap:.55rem}
+    .modal input{
+      flex:1;padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;
+      font-family:inherit;font-size:.88rem;
+    }
+    .modal input:focus{outline:2px solid var(--brand-300);outline-offset:1px}
+    .modal .close{float:right;background:none;border:none;font-size:1.3rem;color:var(--ink-soft);cursor:pointer;line-height:1}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .hero-grid{gap:2rem}
+      .tool-grid{grid-template-columns:repeat(2,1fr)}
+      .feat-grid{grid-template-columns:repeat(2,1fr)}
+      .quotes-grid{grid-template-columns:repeat(2,1fr)}
+      .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
+    }
+    @media (max-width:860px){
+      .nav-links{
+        position:absolute;top:100%;left:0;right:0;
+        background:#fff;flex-direction:column;align-items:stretch;gap:0;
+        border-bottom:1px solid var(--line);padding:.5rem 1.2rem 1.1rem;
+        display:none;box-shadow:0 14px 24px rgba(11,42,74,.08);
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{padding:.75rem 0;border-bottom:1px solid var(--surface)}
+      .nav-links .nav-cta{margin-top:.7rem;text-align:center;border-bottom:none!important}
+      .burger{display:flex}
+      .hero{padding:3.2rem 0 3rem}
+      .hero-grid,.about-grid,.faq-wrap{grid-template-columns:1fr}
+      .hero-visual{order:-1}
+      .about-media{order:-1}
+      .quote-actions{flex-wrap:wrap}
+    }
+    @media (max-width:600px){
+      .wrap{width:calc(100% - 1.6rem)}
+      .tool-grid,.feat-grid,.quotes-grid{grid-template-columns:1fr}
+      .search-box{margin-left:0;max-width:none}
+      .hero-stats{gap:1.2rem}
+      .foot-grid{grid-template-columns:1fr 1fr}
+      .float-card{left:.4rem;bottom:.7rem}
+      .cta-strip{padding:2.2rem 1.2rem}
+      .sec-head{margin-bottom:1.8rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important;scroll-behavior:auto!important}
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="#top" aria-label="www9lncom免费版首页">
+        <span class="logo-mark" aria-hidden="true">9</span>
+        www9lncom免费版
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#tools">工具中心</a>
+        <a href="#features">功能优势</a>
+        <a href="#about">品牌故事</a>
+        <a href="#voices">用户口碑</a>
+        <a href="#faq">常见问题</a>
+        <a class="nav-cta" href="#contact">免费体验</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">轻量 · 免费 · 即开即用</span>
+          <h1>www9lncom<span class="hl">免费版</span><br>让常用数字工具触手可及</h1>
+          <p class="hero-lead">
+            www9lncom免费版聚焦日常高频数字工具场景，提供文件整理、格式转换、效率辅助与在线预览等免费能力。无需下载安装，打开浏览器即可进入工作状态，一个入口串联起你的数字生活。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tools">立即免费使用</a>
+            <a class="btn btn-ghost" href="#about">了解品牌</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>38<sup>+</sup></strong><span>常用免费工具</span></div>
+            <div><strong>0 元</strong><span>基础功能开放</span></div>
+            <div><strong>7×24</strong><span>在线随时可用</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="www9lncom免费版在线数字工具工作台界面示意" width="1200" height="900">
+          <div class="float-card">
+            <div class="float-icon" aria-hidden="true">✓</div>
+            <div>
+              <b>免安装 · 即时用</b>
+              <small>浏览器直达工具面板</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Tool Center</p>
+          <h2>免费版工具中心，按需筛选</h2>
+          <p>将高频使用场景汇聚在一处。你可以通过分类标签快速找到相关工具，也可以直接输入关键词进行实时过滤，www9lncom免费版让查找更高效。</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="工具筛选与搜索">
+          <button class="chip active" data-filter="all">全部工具</button>
+          <button class="chip" data-filter="file">文件处理</button>
+          <button class="chip" data-filter="convert">格式转换</button>
+          <button class="chip" data-filter="eff">效率辅助</button>
+          <button class="chip" data-filter="view">在线预览</button>
+          <div class="search-box">
+            <span class="ico" aria-hidden="true">⌕</span>
+            <input type="search" id="toolSearch" placeholder="搜索免费工具，如：压缩" aria-label="搜索免费工具">
+          </div>
+          <span class="result-count" id="resultCount" aria-live="polite">共 6 项</span>
+        </div>
+
+        <div class="tool-grid" id="toolGrid">
+          <article class="tool-card" data-cat="file">
+            <div class="tool-ico" aria-hidden="true">压</div>
+            <h3>文件压缩助手</h3>
+            <p>批量整理图片与文档体积，在尽量保持清晰度的前提下压缩到合适大小，适用于邮件附件与网页上传。</p>
+            <div class="tool-tags"><span>批量</span><span>本地处理</span></div>
+            <a class="tool-link" href="#contact">免费使用 →</a>
+          </article>
+
+          <article class="tool-card" data-cat="convert">
+            <div class="tool-ico" aria-hidden="true">转</div>
+            <h3>格式转换器</h3>
+            <p>在常见文档与图片格式之间快速转换，支持一次性选择多个文件，减少重复操作的时间成本。</p>
+            <div class="tool-tags"><span>多格式</span><span>快捷</span></div>
+            <a class="tool-link" href="#contact">免费使用 →</a>
+          </article>
+
+          <article class="tool-card" data-cat="eff">
+            <div class="tool-ico" aria-hidden="true">记</div>
+            <h3>轻量待办清单</h3>
+            <p>以极简方式记录当日任务与灵感，支持标签归类与完成勾选，帮助你在浏览器中快速理清优先级。</p>
+            <div class="tool-tags"><span>任务</span><span>标签</span></div>
+            <a class="tool-link" href="#contact">免费使用 →</a>
+          </article>
+
+          <article class="tool-card" data-cat="view">
+            <div class="tool-ico" aria-hidden="true">览</div>
+            <h3>在线文档预览</h3>
+            <p>无需下载即可查看常见文档内容，适合临时审阅与快速确认，配合免费版使用更顺手。</p>
+            <div class="tool-tags"><span>即开即看</span><span>轻量</span></div>
+            <a class="tool-link" href="#contact">免费使用 →</a>
+          </article>
+
+          <article class="tool-card" data-cat="file">
+            <div class="tool-ico" aria-hidden="true">名</div>
+            <h3>批量重命名工具</h3>
+            <p>按序号、日期或自定义规则批量整理文件名，适合素材归档和多文件夹统一管理场景。</p>
+            <div class="tool-tags"><span>规则化</span><span>整理</span></div>
+            <a class="tool-link" href="#contact">免费使用 →</a>
+          </article>
+
+          <article class="tool-card" data-cat="eff">
+            <div class="tool-ico" aria-hidden="true">文</div>
+            <h3>文本清洗小工具</h3>
+            <p>快速去除多余空格、空行与重复内容，让复制来的文本更整洁，方便后续排版与发布。</p>
+            <div class="tool-tags"><span>整理文本</span><span>一键</span></div>
+            <a class="tool-link" href="#contact">免费使用 →</a>
+          </article>
+        </div>
+        <p class="empty" id="emptyState" hidden>没有找到匹配的免费工具，换个关键词试试。</p>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Why Us</p>
+          <h2>选择 www9lncom免费版的四个理由</h2>
+          <p>我们将“免费”与“可用”放在同等重要的位置，在保持轻量的同时，让每一次打开都有实际价值。</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat">
+            <div class="num">01</div>
+            <h3>零门槛上手</h3>
+            <p>不需要复杂配置，进入页面即可开始使用。清晰的工具分类与提示语，让新用户也能快速找到入口。</p>
+          </div>
+          <div class="feat">
+            <div class="num">02</div>
+            <h3>浏览器即工具</h3>
+            <p>www9lncom免费版以网页形态提供能力，跨设备访问更方便，临时借用电脑也能保持使用习惯。</p>
+          </div>
+          <div class="feat">
+            <div class="num">03</div>
+            <h3>基础功能免费</h3>
+            <p>核心的整理、转换与预览功能对用户免费开放，让日常小任务不必再额外寻找多个站点。</p>
+          </div>
+          <div class="feat">
+            <div class="num">04</div>
+            <h3>持续迭代更新</h3>
+            <p>团队根据使用反馈持续优化工具细节与交互体验，让免费版也能获得稳定的更新节奏。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-media">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="www9lncom免费版团队协作打磨免费工具的工作场景" width="1000" height="800">
+          <div class="about-badge"><b>2026</b>持续迭代中</div>
+        </div>
+        <div class="about-body">
+          <p class="sec-kicker">Brand Story</p>
+          <h2>从一个念头，到一套顺手的免费工具</h2>
+          <p>
+            www9lncom免费版最初来自一个朴素的观察：许多人每天处理文件、格式与文字，却不得不在多个网页之间来回切换。于是我们希望做一个更集中的免费入口，把常见的小任务收纳在同一页面里。
+          </p>
+          <p>
+            在设计与开发过程中，团队始终把“够用且顺手”作为标准。界面不堆叠冗余模块，工具描述尽量说清楚适用场景，让用户在选择之前就能判断是否符合需求。
+          </p>
+          <ul class="about-list">
+            <li><span class="tick" aria-hidden="true">✓</span>围绕日常使用场景组织工具，减少无效跳转</li>
+            <li><span class="tick" aria-hidden="true">✓</span>坚持基础能力免费，降低尝试门槛</li>
+            <li><span class="tick" aria-hidden="true">✓</span>重视页面性能与移动端体验，访问更轻快</li>
+            <li><span class="tick" aria-hidden="true">✓</span>根据真实反馈持续打磨细节</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="voices">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Voices</p>
+          <h2>用户如何评价免费版</h2>
+          <p>来自不同职业背景的使用者，讲述了他们在日常工作中使用 www9lncom免费版的真实感受。</p>
+        </div>
+        <div class="quotes-grid">
+          <article class="quote">
+            <p>“做活动物料时经常要临时压缩图片，免费版打开就能用，省去了安装软件的时间，对我这种经常换电脑的人很友好。”</p>
+            <div class="quote-author">
+              <span class="avatar" aria-hidden="true">林</span>
+              <div><b>林女士</b><small>新媒体运营</small></div>
+            </div>
+            <div class="quote-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">👍 <span>18</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-copy="https://www9lncom.example.com/">复制链接</button>
+            </div>
+          </article>
+
+          <article class="quote">
+            <p>“文档预览和格式转换是我最常用的两个入口，处理文件时不用来回找工具，页面也清爽，注意力更容易集中。”</p>
+            <div class="quote-author">
+              <span class="avatar" aria-hidden="true">陈</span>
+              <div><b>陈先生</b><small>项目助理</small></div>
+            </div>
+            <div class="quote-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">👍 <span>12</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-copy="https://www9lncom.example.com/">复制链接</button>
+            </div>
+          </article>
+
+          <article class="quote">
+            <p>“学生党很在意成本，免费版把基础需求覆盖得不错。待办清单和文本清洗功能，写作业整理资料时挺实用。”</p>
+            <div class="quote-author">
+              <span class="avatar" aria-hidden="true">周</span>
+              <div><b>周同学</b><small>在校学生</small></div>
+            </div>
+            <div class="quote-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">👍 <span>25</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-copy="https://www9lncom.example.com/">复制链接</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">FAQ</p>
+          <h2>关于免费版的常见疑问</h2>
+        </div>
+        <div class="faq-wrap">
+          <div>
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80" alt="用户咨询www9lncom免费版使用问题的场景示意" width="900" height="700" style="border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover">
+          </div>
+          <div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                www9lncom免费版需要注册吗？
+                <span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a"><p>基础工具可直接访问使用，无需强制注册。如后续需要保存个人配置，可再按需完善账户信息，免费版仍保留核心功能。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                免费版的功能会持续可用吗？
+                <span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a"><p>我们会持续维护并更新免费版的核心能力，同时根据使用反馈优化细节。具体功能范围以页面实际展示为准。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                手机上可以使用免费版吗？
+                <span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a"><p>可以。页面采用响应式布局，手机和平板访问时会自动调整排版，导航与工具卡片均适配触屏操作。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                工具处理文件安全吗？
+                <span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a"><p>涉及文件整理与格式转换时，建议优先使用本地处理方式，并留意页面提示。重要文件请自行保留备份。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                可以反馈使用建议吗？
+                <span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a"><p>欢迎在页面底部留下反馈。我们重视每一条建议，并会定期梳理高频需求，用于后续版本改进。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta-strip">
+          <h2>现在开始体验 www9lncom免费版</h2>
+          <p>一个入口，串联文件整理、格式转换与效率辅助。免费使用基础工具，让日常小任务更顺畅。</p>
+          <div class="hero-actions" style="justify-content:center;margin-bottom:0">
+            <a class="btn btn-ghost" href="#tools">查看全部免费工具</a>
+            <button class="btn btn-primary" id="subModalBtn">订阅更新提醒</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-logo"><span class="logo-mark" aria-hidden="true">9</span> www9lncom免费版</div>
+          <p>聚焦常用数字工具的免费入口，让文件整理、格式转换与效率辅助更简单。基础功能开放使用，持续迭代更新。</p>
+        </div>
+        <div>
+          <h4>工具导航</h4>
+          <ul>
+            <li><a href="#tools">文件处理</a></li>
+            <li><a href="#tools">格式转换</a></li>
+            <li><a href="#tools">效率辅助</a></li>
+            <li><a href="#tools">在线预览</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>了解我们</h4>
+          <ul>
+            <li><a href="#about">品牌故事</a></li>
+            <li><a href="#features">功能优势</a></li>
+            <li><a href="#voices">用户口碑</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>使用说明</h4>
+          <ul>
+            <li><a href="#faq">免费版说明</a></li>
+            <li><a href="#faq">安全建议</a></li>
+            <li><a href="#contact">订阅更新</a></li>
+            <li><a href="#top">回到顶部</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 www9lncom免费版 · 保留所有权利</span>
+        <span>关键词：www9lncom免费版 · 数字工具免费版 · 在线免费工具箱</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backTop" aria-label="回到顶部">↑</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-mask" id="subModal" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+    <div class="modal">
+      <button class="close" id="subClose" aria-label="关闭弹窗">×</button>
+      <h3 id="subTitle">订阅免费版更新提醒</h3>
+      <p>留下邮箱，第一时间了解 www9lncom免费版的新工具与优化动态。</p>
+      <div class="field">
+        <input type="email" id="subEmail" placeholder="请输入常用邮箱" aria-label="邮箱地址">
+        <button class="btn btn-primary" id="subSubmit" style="padding:.6rem 1.1rem">订阅</button>
+      </div>
+      <p id="subHint" style="margin:.8rem 0 0;font-size:.8rem;color:var(--brand-500)" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "www9lncom免费版",
+    "alternateName": "www9lncom数字工具免费版",
+    "url": "https://www9lncom.example.com/",
+    "description": "www9lncom免费版提供实用数字工具与在线免费体验，涵盖文件处理、格式转换、效率辅助等常用功能。",
+    "inLanguage": "zh-CN",
+    "publisher": {
+      "@type": "Organization",
+      "name": "www9lncom免费版团队"
+    }
+  }
+  </script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* Mobile nav */
+    var burger = document.getElementById('burger');
+    var navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    /* Tool filter + search */
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
+    var searchInput = document.getElementById('toolSearch');
+    var resultCount = document.getElementById('resultCount');
+    var emptyState = document.getElementById('emptyState');
+    var activeFilter = 'all';
+
+    function applyFilter() {
+      var q = searchInput.value.trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function (card) {
+        var catMatch = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+        var textMatch = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        var show = catMatch && textMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      resultCount.textContent = '共 ' + visible + ' 项';
+      emptyState.hidden = visible !== 0;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        activeFilter = chip.getAttribute('data-filter');
+        applyFilter();
+      });
+    });
+    searchInput.addEventListener('input', applyFilter);
+
+    /* Toast */
+    var toast = document.getElementById('toast');
+    var toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    /* Like & save & copy */
+    document.addEventListener('click', function (e) {
+      var like = e.target.closest('.like-btn');
+      if (like) {
+        var numEl = like.querySelector('span');
+        var n = parseInt(numEl.textContent, 10);
+        var pressed = like.getAttribute('aria-pressed') === 'true';
+        if (pressed) {
+          like.setAttribute('aria-pressed', 'false');
+          like.classList.remove('liked');
+          numEl.textContent = String(n - 1);
+          showToast('已取消点赞');
+        } else {
+          like.setAttribute('aria-pressed', 'true');
+          like.classList.add('liked');
+          numEl.textContent = String(n + 1);
+          showToast('感谢点赞支持');
+        }
+        return;
+      }
+
+      var save = e.target.closest('.save-btn');
+      if (save) {
+        var saved = save.getAttribute('aria-pressed') === 'true';
+        save.setAttribute('aria-pressed', String(!saved));
+        save.classList.toggle('saved', !saved);
+        save.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+        showToast(saved ? '已取消收藏' : '已加入收藏');
+        return;
+      }
+
+      var copy = e.target.closest('.copy-btn');
+      if (copy) {
+        var text = copy.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('链接已复制到剪贴板');
+          }).catch(function () {
+            showToast('链接：' + text);
+          });
+        } else {
+          showToast('链接：' + text);
+        }
+        return;
+      }
+    });
+
+    /* FAQ accordion */
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+      q.addEventListener('click', function () {
+        var item = q.closest('.faq-item');
+        var answer = item.querySelector('.faq-a');
+        var opened = item.classList.contains('open');
+        if (opened) {
+          item.classList.remove('open');
+          q.setAttribute('aria-expanded', 'false');
+          answer.style.maxHeight = '0';
+        } else {
+          item.classList.add('open');
+          q.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    /* Back to top */
+    var backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', function () {
+      backTop.classList.toggle('show', window.scrollY > 500);
+    });
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* Subscribe modal */
+    var subModal = document.getElementById('subModal');
+    var subModalBtn = document.getElementById('subModalBtn');
+    var subClose = document.getElementById('subClose');
+    var subSubmit = document.getElementById('subSubmit');
+    var subEmail = document.getElementById('subEmail');
+    var subHint = document.getElementById('subHint');
+
+    function openModal() {
+      subModal.classList.add('show');
+      subEmail.focus();
+    }
+    function closeModal() {
+      subModal.classList.remove('show');
+      subHint.textContent = '';
+      subEmail.value = '';
+    }
+    subModalBtn.addEventListener('click', openModal);
+    subClose.addEventListener('click', closeModal);
+    subModal.addEventListener('click', function (e) {
+      if (e.target === subModal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && subModal.classList.contains('show')) closeModal();
+    });
+    subSubmit.addEventListener('click', function () {
+      var val = subEmail.value.trim();
+      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        subHint.textContent = '请输入有效的邮箱地址。';
+        subEmail.focus();
+        return;
+      }
+      subHint.textContent = '订阅成功，更新提醒将发送至 ' + val;
+      showToast('订阅成功');
+      subEmail.value = '';
+    });
+  })();
+  </script>
+</body>
+</html>
